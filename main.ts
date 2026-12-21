@@ -1,4 +1,3 @@
 import f from'fs'
-let[i]=f.readdirSync("/input"),r=(f.readFileSync("/input/"+i)+"").split`\n`,p=x=>x.split`\t`[1].replace(/\d+/g,m=>m.padStart(99,0))
-r.pop()
-f.writeFileSync(`/output/${i.slice(0,-2)}out`,r.sort((a,b)=>p(a)<p(b)?-1:p(a)>p(b)).join`\n`+"\n")
+let p='/input/',[n]=f.readdirSync(p)
+f.writeFileSync(`/output/${n.slice(0,-2)}out`,(''+f.readFileSync(p+n)).split`\n`.map(x=>[(x.split`\t`[1]??'ÿ').replace(/\d+/g,m=>m.padStart(99,0)),x]).sort(([a],[b])=>(a>b)-(a<b)).map(x=>x[1]).join`\n`)
